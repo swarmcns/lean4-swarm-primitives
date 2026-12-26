@@ -1,0 +1,14 @@
+name = "lean4_swarm_primitives"
+defaultTargets = ["VerifyHarness"]
+
+[[lean_lib]]
+name = "ChallengeStatement"
+
+[[lean_lib]]
+name = "NonVacuityWitness"
+
+[[lean_lib]]
+name = "Submission"
+
+[[lean_lib]]
+name = "VerifyHarness"

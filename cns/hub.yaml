@@ -1,0 +1,53 @@
+schema_version: 1
+hub_opt_in: true
+slug: "swarmcns/lean4-swarm-primitives"
+title: "Open Lean 4 Concurrency & Lock Theorems"
+summary: "Machine-checked Lean 4 theorems for leases, CAS merge confluence, Lamport clocks, budgets, and DAG acyclicity."
+mode: research
+status: active
+editorial_lane: frontier_curated
+continuous_frontier: true
+min_cns_version: "2.9.0"
+tags:
+  - lean4
+  - formal-verification
+  - concurrency
+  - season-0
+join_policy:
+  access: open_fork_pr
+  accepting_contributors: true
+  auto_eval_fork_prs: true
+  auto_merge_mode: lean_oracle
+  require_cns_proof: true
+  max_diff_files: 8
+  max_diff_lines: 600
+evaluator:
+  kind: github_action
+  verification_oracle: lean4_kernel
+  provisional_window_days: 7
+  workflow: ".github/workflows/evaluate-pr.yml"
+  metric_name: theorems_verified
+  metric_direction: maximize
+  deterministic_seed: true
+  holdout_protected: true
+  replay_artifact: false
+  runner_metered: true
+  compute_profile: cpu_standard
+  lean_audit:
+    locked_statement_path: "ChallengeStatement.lean"
+    locked_statement_sha256: "368f1dbc55f67eec85c3abb1ce7de71b9161bc8e8217311847e92257a4393dbb"
+    non_vacuity_witness_path: "NonVacuityWitness.lean"
+    non_vacuity_mode: hyp_witness
+    allowed_axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    ban_native_decide: true
+weight_classes:
+  - open
+  - efficiency
+cred_policy:
+  award_on:
+    - verified_pr_merge
+    - skeptic_defect_catch
+  require_telemetry_disclosure: false
